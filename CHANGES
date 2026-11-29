@@ -1,3 +1,21 @@
+2026-11-28  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* aclocal.m4: resync with my-autoconf
+
+	* package/debian/copyright, COPYING, package/cm_tools-12.0.spec,
+	  package/debian/changelog:
+	bump
+
+2026-05-17  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* config.guess, config.sub: update to 2026-05-17
+
+2026-04-12  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* configure: regen
+
+	* aclocal.m4: resync with my-autoconf
+
 2025-09-28  Thomas E. Dickey  <dickey@invisible-island.net>
 
 	* package/cm_tools-12.0.spec, package/debian/changelog: bump
@@ -238,7 +256,9 @@
 	provide for machines w/o SCCS, as well as a couple of cases where the
 	RCS subdirectory is not present.
 
-	* src/link2rcs/test/case1.ref2, src/link2rcs/test/case2.ref2: RCS_BASE
+	* src/link2rcs/test/case1.ref2: reference for case 1 w/o SCCS
+
+	* src/link2rcs/test/case2.ref2: reference for case 2 w/o SCCS
 
 	* src/permit/test/run_test.sh, src/permit/test/case0.ref:
 	case0 has a full pathname; filter that out
@@ -481,7 +501,7 @@
 	* src/vcs/test/run_test.sh:
 	split-out the script to show the resulting tree, since it was unsorted.
 
-	* support/showtree.sh: RCS_BASE
+	* support/showtree.sh: show a directory-tree, sorted
 
 	* src/vcs/test/compare.sh:
 	improve portabiity by limiting this to POSIX, allowing mixed-case in the
@@ -540,7 +560,7 @@
 	* package/debian/watch, package/debian/rules, package/debian/copyright,
 	  package/debian/control, package/debian/changelog,
 	  package/debian/source/format:
-	RCS_BASE
+	debian build script
 
 2010-06-30  Thomas E. Dickey  <dickey@invisible-island.net>
 
@@ -565,7 +585,7 @@
 	  src/permit/src/makefile.in, src/vcs/src/makefile.in:
 	add CC/CFLAGS substitutions, no need to use same settings as td_lib
 
-	* package/cm_tools-12.0.spec: RCS_BASE
+	* package/cm_tools-12.0.spec: build RPMs for cm_tools
 
 	* user/makefile.in:
 	add CC/CFLAGS substitutions, no need to use same settings as td_lib
@@ -583,15 +603,15 @@
 
 2010-06-27  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* package/debian/docs: RCS_BASE
+	* package/debian/docs: debian build script
 
 2010-04-20  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* package/debian/compat: RCS_BASE
+	* package/debian/compat: debian build script
 
 2009-12-31  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* config.guess, config.sub: RCS_BASE
+	* config.guess, config.sub: configure utility script
 
 2006-10-23  Thomas E. Dickey  <dickey@invisible-island.net>
 
@@ -624,7 +644,7 @@
 
 2003-04-30  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* configure: RCS_BASE
+	* configure: generated
 
 	* aclocal.m4:
 	resync with my-autoconf (adds version number and timestamp to each macro,
@@ -852,7 +872,7 @@
 
 1997-09-13  Thomas E. Dickey  <dickey@clark.net>
 
-	* bin/makefile.in: RCS_BASE
+	* bin/makefile.in: cm_tools/bin makefile template
 
 	* makefile.in: distclean rule
 
@@ -872,21 +892,78 @@
 	* src/baseline/makefile.in: $B
 	$(LIB_DEPS)
 
-	* src/vcs/makefile.in, src/permit/makefile.in, src/makefile.in,
-	  src/link2rcs/makefile.in, src/copy/makefile.in,
-	  src/checkout/makefile.in, src/checkup/makefile.in,
-	  src/checkin/makefile.in, makefile.in, src/baseline/makefile.in,
-	  user/makefile.in, support/makefile.in, src/vcs/test/makefile.in,
-	  src/vcs/src/makefile.in, src/permit/test/makefile.in,
-	  src/permit/src/makefile.in, src/link2rcs/test/makefile.in,
-	  src/link2rcs/src/makefile.in, src/copy/src/makefile.in,
-	  src/copy/test/makefile.in, src/checkup/test/makefile.in,
-	  src/checkup/src/makefile.in, src/checkout/test/makefile.in,
-	  src/checkout/src/makefile.in, src/checkin/test/makefile.in,
-	  src/checkin/src/makefile.in, src/baseline/test/makefile.in,
-	  src/baseline/src/makefile.in, certify/makefile.in, configure.in,
-	  aclocal.m4:
-	RCS_BASE
+	* src/vcs/makefile.in: cm_tools/src/vcs/makefile template
+
+	* src/permit/makefile.in: cm_tools/src/permit makefile template
+
+	* src/makefile.in: cm_tools/src makefile template
+
+	* src/link2rcs/makefile.in: cm_tools/src/link2rcs makefile template
+
+	* src/copy/makefile.in: cm_tools/src/copy makefile template
+
+	* src/checkout/makefile.in: cm_tools/src/checkout makefile template
+
+	* src/checkup/makefile.in: cm_tools/src/checkup makefile template
+
+	* src/checkin/makefile.in: cm_tools/checkin makefile template
+
+	* makefile.in: cm_tools makefile template
+
+	* src/baseline/makefile.in: cm_tools/src/baseline makefile template
+
+	* user/makefile.in: cm_tools/user makefile template
+
+	* support/makefile.in: cm_tools/support makefile template
+
+	* src/vcs/test/makefile.in: cm_tools/src/vcs/test makefile template
+
+	* src/vcs/src/makefile.in: cm_tools/src/vcs/src makefile template
+
+	* src/permit/test/makefile.in:
+	cm_tools/src/permit/test makefile template
+
+	* src/permit/src/makefile.in: cm_tools/src/permit/src makefile template
+
+	* src/link2rcs/test/makefile.in:
+	cm_tools/src/link2rcs/test makefile template
+
+	* src/link2rcs/src/makefile.in:
+	cm_tools/src/link2rcs/src makefile template
+
+	* src/copy/src/makefile.in: cm_tools/src/copy/src makefile template
+
+	* src/copy/test/makefile.in: cm_tools/src/copy/test makefile template
+
+	* src/checkup/test/makefile.in:
+	cm_tools/src/checkup/test makefile template
+
+	* src/checkup/src/makefile.in:
+	cm_tools/src/checkup/src makefile template
+
+	* src/checkout/test/makefile.in:
+	cm_tools/src/checkout/test makefile template
+
+	* src/checkout/src/makefile.in:
+	cm_tools/src/checkout/src makefile template
+
+	* src/checkin/test/makefile.in:
+	cm_tools/src/checkin/test makefile template
+
+	* src/checkin/src/makefile.in:
+	cm_tools/src/checkin/src makefile template
+
+	* src/baseline/test/makefile.in:
+	cm_tools/src/baseline/test makefile template
+
+	* src/baseline/src/makefile.in:
+	cm_tools/src/baseline/src makefile template
+
+	* certify/makefile.in: cm_tools/certify makefile
+
+	* configure.in: template for CM_TOOLS configure script
+
+	* aclocal.m4: macros for CM_TOOLS configure script
 
 1997-09-08  Thomas E. Dickey  <dickey@clark.net>
 
@@ -894,7 +971,9 @@
 
 1997-09-07  Thomas E. Dickey  <dickey@clark.net>
 
-	* mkdirs.sh, install-sh: RCS_BASE
+	* mkdirs.sh: mkdirs-script
+
+	* install-sh: install-script
 
 1997-05-10  Thomas E. Dickey  <dickey@clark.net>
 
@@ -1273,23 +1352,45 @@
 	* src/link2rcs/test/Makefile, src/link2rcs/test/run_test.sh:
 	split out test-cases
 
-	* src/link2rcs/test/case1.sh, src/link2rcs/test/case2.ref,
-	  src/link2rcs/test/case1.ref, src/link2rcs/test/case2.sh,
-	  src/link2rcs/test/listtree.sh:
-	RCS_BASE
+	* src/link2rcs/test/case1.sh: script for case 1
+
+	* src/link2rcs/test/case2.ref: reference for case 2
+
+	* src/link2rcs/test/case1.ref: reference for case 1
+
+	* src/link2rcs/test/case2.sh: script for case 2
+
+	* src/link2rcs/test/listtree.sh:
+	list tree contents in standard form, for testing
 
 	* src/permit/test/Makefile: split test-cases out of 'run_tests.sh'
 
 	* src/permit/test/run_test.sh:
 	rewrote so I can do regression test w/o looking at this script's output
 
-	* src/permit/test/case5.ref, src/permit/test/case4.ref,
-	  src/permit/test/case3.ref, src/permit/test/case2.ref,
-	  src/permit/test/case1.ref, src/permit/test/case0.ref,
-	  src/permit/test/case0.sh, src/permit/test/case5.sh,
-	  src/permit/test/case4.sh, src/permit/test/case3.sh,
-	  src/permit/test/case2.sh, src/permit/test/case1.sh:
-	RCS_BASE
+	* src/permit/test/case5.ref: reference for case5
+
+	* src/permit/test/case4.ref: reference for case4
+
+	* src/permit/test/case3.ref: reference for case3
+
+	* src/permit/test/case2.ref: reference for case2
+
+	* src/permit/test/case1.ref: reference for case1
+
+	* src/permit/test/case0.ref: reference for case0
+
+	* src/permit/test/case0.sh: script for case0
+
+	* src/permit/test/case5.sh: script for case5
+
+	* src/permit/test/case4.sh: script for case4
+
+	* src/permit/test/case3.sh: script for case3
+
+	* src/permit/test/case2.sh: script for case2
+
+	* src/permit/test/case1.sh: script for case1
 
 	* support/testpath.sh: forgot to put the local tool into the path...
 
@@ -1314,7 +1415,10 @@
 
 	* support/testpath.sh: fixed comment
 
-	* support/testpath.sh, support/testinit.sh: RCS_BASE
+	* support/testpath.sh: sets up PATH variable for tests
+
+	* support/testinit.sh:
+	sets common vcs environment-variables for testing
 
 	* src/vcs/test/Makefile:
 	moved setuid.sh to ../../../support/whose_suid.sh
@@ -1378,7 +1482,7 @@
 	  src/checkin/test/case3_e.ref, src/checkin/test/case3_f.ref:
 	RCS-5.6.4-beta
 
-	* src/checkin/test/clean.sh: RCS_BASE
+	* src/checkin/test/clean.sh: cleanup-script for 'junk' directory
 
 	* src/checkin/src/checkin.c:
 	for RCS 4, don't invoke 'ci' as admin-only.
@@ -1407,13 +1511,16 @@
 	* src/checkin/test/run_test.sh:
 	derive the name of the setuid-variable from the environment
 
-	* src/vcs/test/setuid.sh, support/who_suid.sh: RCS_BASE
+	* support/who_suid.sh:
+	finds an executable, echos owner iff it is set-uid
 
 	* src/checkin/test/setuid.sh:
 	rewrote into c-shell because I could not get the apollo bourne-shell to
 	work with the 'read' properly.
 
-	* src/checkin/test/setuid.sh: RCS_BASE
+	* src/vcs/test/setuid.sh: scans for setuid program
+
+	* src/checkin/test/setuid.sh: shell-script that finds a setuid-program
 
 1992-11-09  dickey@software.org
 
@@ -1438,7 +1545,7 @@
 
 1992-11-05  dickey@software.org
 
-	* src/checkin/test/admin.sh: RCS_BASE
+	* src/checkin/test/admin.sh: simple script for testing setuid
 
 	* src/checkin/src/checkin.c:
 	for RCS version 5, always copy back from the temp-file,
@@ -1522,9 +1629,13 @@
 
 	* src/checkin/test/run_test.sh: use 'run_tool' to invoke rlog
 
-	* src/baseline/test/run_tool.c, src/checkin/test/run_tool.c,
-	  src/checkout/test/run_tool.c, support/run_tool.c:
-	RCS_BASE
+	* src/checkin/test/run_tool.c:
+	quick tool to exec its argument via 'rcspath()'
+
+	* src/checkout/test/run_tool.c, support/run_tool.c:
+	sets mtime of a given file
+
+	* src/baseline/test/run_tool.c: uses 'rcspath()' to exec
 
 1992-10-27  dickey@software.org
 
@@ -1642,7 +1753,7 @@
 
 	* src/Makefile: added 'common.mk' to sources list
 
-	* src/common.mk: RCS_BASE
+	* src/common.mk: split out common definitions to simplify my life!
 
 1992-08-04  dickey@software.org
 
@@ -1912,7 +2023,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/README: RCS_BASE
+	* src/checkin/test/README: description of src/checkin/test
 
 1992-02-11  ste_cm@software.org
 
@@ -1926,7 +2037,7 @@
 
 	* src/checkin/test/all_tests.sh: New file.
 
-	* src/checkin/test/case3_e.ref: RCS_BASE
+	* src/checkin/test/case3_e.ref: reference for case 3e
 
 1992-02-11  ste_cm@software.org
 
@@ -1935,7 +2046,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case3_e.sh: RCS_BASE
+	* src/checkin/test/case3_e.sh: script for case 3e
 
 1992-02-11  ste_cm@software.org
 
@@ -1944,7 +2055,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case3_f.ref: RCS_BASE
+	* src/checkin/test/case3_f.ref: reference for case 3f
 
 1992-02-11  ste_cm@software.org
 
@@ -1955,7 +2066,7 @@
 
 	* src/checkin/test/run_test.sh: oops?
 
-	* src/checkin/test/case3_f.sh: RCS_BASE
+	* src/checkin/test/case3_f.sh: script for case 3f
 
 1992-02-11  ste_cm@software.org
 
@@ -1964,7 +2075,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case3.sh: RCS_BASE
+	* src/checkin/test/case3.sh: script for case 3
 
 1992-02-11  ste_cm@software.org
 
@@ -1991,7 +2102,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case3_d.ref: RCS_BASE
+	* src/checkin/test/case3_d.ref: reference for case 3d
 
 1992-02-11  ste_cm@software.org
 
@@ -2000,7 +2111,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case3_c.ref: RCS_BASE
+	* src/checkin/test/case3_c.ref: reference for case 3c
 
 1992-02-11  ste_cm@software.org
 
@@ -2009,7 +2120,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case3_b.ref: RCS_BASE
+	* src/checkin/test/case3_b.ref: reference for case 3b
 
 1992-02-11  ste_cm@software.org
 
@@ -2018,7 +2129,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case3_a.ref: RCS_BASE
+	* src/checkin/test/case3_a.ref: reference for case 3a
 
 1992-02-11  ste_cm@software.org
 
@@ -2033,7 +2144,7 @@
 	ensure I have something from 'PostProcess()' for 'Filter()'
 	to edit with.
 
-	* src/checkin/test/case3_d.sh: RCS_BASE
+	* src/checkin/test/case3_d.sh: script for case 3d
 
 1992-02-11  ste_cm@software.org
 
@@ -2042,7 +2153,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case3_c.sh: RCS_BASE
+	* src/checkin/test/case3_c.sh: script for case 3c
 
 1992-02-11  ste_cm@software.org
 
@@ -2051,7 +2162,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case3_b.sh: RCS_BASE
+	* src/checkin/test/case3_b.sh: script for case 3b
 
 1992-02-11  ste_cm@software.org
 
@@ -2060,7 +2171,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case3_a.sh: RCS_BASE
+	* src/checkin/test/case3_a.sh: script for case 3a
 
 1992-02-11  ste_cm@software.org
 
@@ -2089,7 +2200,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case2_d.ref: RCS_BASE
+	* src/checkin/test/case2_d.ref: reference for case 2d
 
 1992-02-11  ste_cm@software.org
 
@@ -2098,7 +2209,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case2_d.sh: RCS_BASE
+	* src/checkin/test/case2_d.sh: script for case 2d
 
 1992-02-11  ste_cm@software.org
 
@@ -2114,7 +2225,7 @@
 	* src/checkin/src/checkin.c:
 	corrected placement of code to apply ci's "-d" option
 
-	* src/checkin/test/case2_c.ref: RCS_BASE
+	* src/checkin/test/case2_c.ref: reference for case 2c
 
 1992-02-11  ste_cm@software.org
 
@@ -2123,7 +2234,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case2_b.ref: RCS_BASE
+	* src/checkin/test/case2_b.ref: reference for case 2b
 
 1992-02-11  ste_cm@software.org
 
@@ -2132,7 +2243,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case2_b.sh: RCS_BASE
+	* src/checkin/test/case2_b.sh: script for case 2b
 
 1992-02-11  ste_cm@software.org
 
@@ -2141,7 +2252,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case2_c.sh: RCS_BASE
+	* src/checkin/test/case2_c.sh: script for case 2c
 
 1992-02-11  ste_cm@software.org
 
@@ -2150,7 +2261,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case2_a.sh: RCS_BASE
+	* src/checkin/test/case2_a.sh: script for case 2a
 
 1992-02-11  ste_cm@software.org
 
@@ -2159,7 +2270,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case2_a.ref: RCS_BASE
+	* src/checkin/test/case2_a.ref: reference for case 2a
 
 1992-02-11  ste_cm@software.org
 
@@ -2168,7 +2279,7 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case2.sh: RCS_BASE
+	* src/checkin/test/case2.sh: script for case 2
 
 	* src/checkin/test/case1_a.sh: make this quiet
 
@@ -2179,11 +2290,15 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case1_b.sh, src/checkin/test/case1_b.ref,
-	  src/checkin/test/case_1_b.ref, support/set_date.c:
-	RCS_BASE
+	* src/checkin/test/case1_b.sh: script for case 1b
+
+	* src/checkin/test/case_1_b.ref:
+
+	* src/checkin/test/case1_b.ref: reference for case 1b
 
 	* src/checkin/test/set_date.c: added "-q" option
+
+	* support/set_date.c: runs specific tool in rcs-path
 
 1992-02-11  ste_cm@software.org
 
@@ -2198,12 +2313,14 @@
 
 	* src/checkin/test/run_test.sh: modified so I can specify a single-case
 
-	* src/checkin/test/case_1_a.ref, src/checkin/test/case1_a.sh: RCS_BASE
+	* src/checkin/test/case_1_a.ref:
+
+	* src/checkin/test/case1_a.sh: script for case 1a
 
 	* src/checkin/test/run_test.sh:
 	recoding this to make it work with lots of cases
 
-	* src/checkin/test/case1_a.ref: RCS_BASE
+	* src/checkin/test/case1_a.ref: reference for case 1a
 
 1992-02-11  ste_cm@software.org
 
@@ -2212,13 +2329,15 @@
 
 1992-02-11  dickey@software.org
 
-	* src/checkin/test/case1.sh: RCS_BASE
+	* src/checkin/test/case1.sh: script for case 1
 
 	* src/checkin/src/checkin.c:
 	reordered some stuff for linting/prototypes
 	modified debug-trace
 
-	* src/checkin/src/checkin.c: RCS_BASE
+	* src/checkin/src/checkin.c: wrapper for 'ci'
+
+	* src/checkin/src/checkin.c:
 
 	* src/checkin/test/set_date.c: *** empty log message ***
 
@@ -2237,7 +2356,8 @@
 	* src/checkin/test/run_test.sh:
 	show rlog at end, with intermediate dates via 'show_date'
 
-	* src/checkin/test/show_date.c: RCS_BASE
+	* src/checkin/test/show_date.c:
+	quick & dirty code so I can compare timestamps of the test-file and of the log-file
 
 	* src/checkin/src/checkin.c:
 	tinkering with logic for RCS_BASE vs new_file
@@ -3049,13 +3169,15 @@
 
 1991-10-17  dickey@software.org
 
-	* src/vcs/test/unlock.ref: RCS_BASE
+	* src/vcs/test/unlock.ref: reference for 'vce' unlock-test
 
 	* src/vcs/test/run_test.sh: fleshed out test-cases
 
-	* src/vcs/test/delete.ref, src/vcs/test/insert.ref,
-	  src/vcs/test/compare.sh:
-	RCS_BASE
+	* src/vcs/test/delete.ref: reference for 'vce' delete-test
+
+	* src/vcs/test/insert.ref: reference for 'vce' insert-test
+
+	* src/vcs/test/compare.sh: compare test-results
 
 	* src/vcs/src/insert.c:
 	fix bug in the code I commented out (must simply set 'head'
@@ -3090,7 +3212,7 @@
 
 1991-10-17  dickey@software.org
 
-	* user/vcs.man: RCS_BASE
+	* user/vcs.man: manual for vcs utility
 
 1991-10-17  ste_cm@software.org
 
@@ -3164,7 +3286,7 @@
 	prepend ".." to ref_path in case we did not begin with an
 	absolute pathname.
 
-	* src/vcs/src/delete.c: RCS_BASE
+	* src/vcs/src/delete.c: performs deletion-function for 'vcs'
 
 	* src/vcs/src/vcs.h: broke out 'DeleteDir()' as vcs_delete.c
 
@@ -3184,7 +3306,7 @@
 
 1991-10-17  dickey@software.org
 
-	* src/vcs/src/unlock.c: RCS_BASE
+	* src/vcs/src/unlock.c: performs unlock-function for 'vcs'
 
 1991-10-17  ste_cm@software.org
 
@@ -3196,11 +3318,11 @@
 
 1991-10-17  dickey@software.org
 
-	* src/vcs/src/vcs.h: RCS_BASE
+	* src/vcs/src/vcs.h: interface between vcs main + utilities + functions
 
 	* src/vcs/src/vcs.c: split out vcs.h, vcs_insert.c, vcs_unlock.c
 
-	* src/vcs/src/insert.c: RCS_BASE
+	* src/vcs/src/insert.c: performs insertion-function for 'vcs'
 
 	* src/vcs/src/Makefile: split 'vcs.c' into modules, per-function
 
@@ -3276,7 +3398,8 @@
 
 1991-10-11  dickey@software.org
 
-	* src/vcs/test/run_test.sh: RCS_BASE
+	* src/vcs/test/run_test.sh:
+	simple script for testing 'vcs' (how do I regress?)
 
 	* src/vcs/test/Makefile: *** empty log message ***
 
@@ -3392,7 +3515,7 @@
 	corrected code which inadvertantly set "-m" option when we
 	use the result of RCSbase for the revision.
 
-	* src/checkin/src/checkin.c: RCS_BASE
+	* src/checkin/src/checkin.c:
 
 	* src/checkin/src/checkin.c:
 	override RCS_BASE value with tip-version if it exists
@@ -3507,19 +3630,31 @@
 
 	* Makefile: revised to use nroff for man-pages rather than interleaf
 
-	* user/ded.man: RCS_BASE
+	* user/ded.man: manual for ded (directory editor)
 
 	* user/checkup.man, user/checkout.man, user/checkin.man,
 	  user/baseline.man:
 	whitespace
 
-	* user/rcsput.man, user/rcsget.man: RCS_BASE
+	* user/rcsput.man: manual for rcsput utility
+
+	* user/rcsget.man: manual for rcsget utility
 
 	* user/copy.man: typo
 
-	* user/permit.man, user/link2rcs.man, user/copy.man, user/checkup.man,
-	  user/checkout.man, user/checkin.man, user/baseline.man:
-	RCS_BASE
+	* user/permit.man: manual for permit utility
+
+	* user/link2rcs.man: manual for link2rcs utility
+
+	* user/copy.man: manual for copy utility
+
+	* user/checkup.man: manual for checkup utility
+
+	* user/checkout.man: manual for checkout utility
+
+	* user/checkin.man: manual for checkin utility
+
+	* user/baseline.man: manual for baseline utility
 
 1991-09-23  dickey@software.org
 
@@ -4706,7 +4841,7 @@
 
 1989-11-29  dickey@software.org
 
-	* src/link2rcs/src/link2rcs.c: RCS_BASE
+	* src/link2rcs/src/link2rcs.c: create symbolic- or hard-link tree
 
 	* src/link2rcs/src/Makefile: rewrote link2rcs as a C-language program
 
@@ -4855,7 +4990,7 @@
 
 	* src/baseline/src/baseline.c: tuned verbosity
 
-	* src/baseline/src/baseline.c: RCS_BASE
+	* src/baseline/src/baseline.c: utility to mark major-release version
 
 	* src/baseline/src/Makefile: rewrote 'baseline' into C-language
 
@@ -4879,7 +5014,7 @@
 
 1989-10-23  dickey@software.org
 
-	* src/checkin/src/rcsput.c: RCS_BASE
+	* src/checkin/src/rcsput.c: wrapper for 'checkin'
 
 	* src/checkin/src/Makefile:
 	rewrote 'rcsput' from Bourne-shell to C-language
@@ -4909,7 +5044,7 @@
 	* src/checkout/src/rcsget.c:
 	disabled patch for '-n' option, ignore files which have no archive
 
-	* src/checkout/src/rcsget.c: RCS_BASE
+	* src/checkout/src/rcsget.c: wrapper for 'checkout'
 
 	* src/checkout/src/Makefile:
 	recoded 'rcsget' from Bourne-shell to C-language
@@ -5013,14 +5148,17 @@
 
 1989-09-07  dickey@software.org
 
-	* src/vcs/src/vcs.c: RCS_BASE
+	* src/vcs/src/vcs.c: first sketch of VCS tool (far from complete!)
 
 1989-09-06  dickey@software.org
 
 	* src/copy/src/copy.c: use access-defs in "ptypes.h"
 
-	* src/vcs/src/Makefile, src/vcs/test/Makefile, src/vcs/Makefile:
-	RCS_BASE
+	* src/vcs/src/Makefile: makefile for VCS-tool
+
+	* src/vcs/test/Makefile: makefile for VCS's test-directory
+
+	* src/vcs/Makefile: top-level makefile for CM_TOOLS's VCS utility
 
 1989-08-29  dickey@software.org
 
@@ -5523,7 +5661,7 @@
 
 1989-08-22  dickey@software.org
 
-	* certify/reusable.txt: RCS_BASE
+	* certify/reusable.txt: notes about reusable parts versus CM_TOOLS
 
 1989-08-22  ste_cm@software.org
 
@@ -5874,11 +6012,11 @@
 
 1989-04-28  dickey@software.org
 
-	* user/checkup.bug: RCS_BASE
+	* user/checkup.bug: known problems to resolve
 
 1989-04-07  dickey@software.org
 
-	* user/permit.bug: RCS_BASE
+	* user/permit.bug: known problems to resolve
 
 1989-04-04  dickey@software.org
 
@@ -6236,7 +6374,8 @@
 
 	* Makefile: added 'make' rules for user-documentation directory
 
-	* user/Makefile: RCS_BASE
+	* user/Makefile:
+	make-file (for installation and source-control) of user-documentation
 
 	* Makefile: source-arg of 'copy.sh' must be a simple file...
 
@@ -6550,11 +6689,11 @@
 
 1989-03-27  dickey@software.org
 
-	* README: RCS_BASE
+	* README: top-level README for CM_TOOLS
 
 	* Makefile: cleanup of top-level, prepare for build on sun/gould
 
-	* COPYING: RCS_BASE
+	* COPYING: copyright notice for CM_TOOLS
 
 1989-03-27  ste_cm@software.org
 
@@ -6579,7 +6718,7 @@
 
 1989-03-27  dickey@software.org
 
-	* certify/Makefile: RCS_BASE
+	* certify/Makefile: certificate-makefile for CM_TOOLS
 
 1989-03-27  ste_cm@software.org
 
@@ -6589,7 +6728,9 @@
 
 1989-03-27  dickey@software.org
 
-	* certify/README, certify/release.txt: RCS_BASE
+	* certify/README: certificate-README for CM_TOOLS
+
+	* certify/release.txt: release-notes for CM_TOOLS
 
 1989-03-27  ste_cm@software.org
 
@@ -6597,7 +6738,7 @@
 
 1989-03-27  dickey@software.org
 
-	* support/Makefile: RCS_BASE
+	* support/Makefile: make-file for CM_TOOLS support utilities
 
 1989-03-27  ste_cm@software.org
 
@@ -6609,18 +6750,21 @@
 
 	* support/copy.sh: use tar to preserve dates as we copy files
 
-	* support/copy.sh, Makefile: RCS_BASE
+	* support/copy.sh:
+	copy-script to use til we have a working copy utility
+
+	* Makefile: top-level makefile for CM_TOOLS.
 
 	* src/permit/Makefile, src/link2rcs/Makefile, src/copy/Makefile,
 	  src/checkup/Makefile, src/checkout/Makefile, src/checkin/Makefile,
 	  src/baseline/Makefile:
 	integration/cleanup for recursive make
 
-	* bin/Makefile: RCS_BASE
+	* bin/Makefile: make-file for CM_TOOLS bin-directory
 
 	* src/Makefile: integration/cleanup for recursive make
 
-	* src/Makefile: RCS_BASE
+	* src/Makefile: make-file for CM_TOOLS src-directory
 
 	* src/checkout/src/Makefile:
 	maintain 'rcsget' script in same directory as 'checkout' module.
@@ -6718,7 +6862,7 @@
 
 1989-03-21  dickey@software.org
 
-	* certify/config.txt: RCS_BASE
+	* certify/config.txt: configuration-sheet for CM_TOOLS
 
 	* src/checkout/src/checkout.c:
 	revert on any checkout where the setuid process does not own the archive
@@ -6846,7 +6990,7 @@
 
 1989-03-02  dickey@software.org
 
-	* user/rcsput.bug: RCS_BASE
+	* user/rcsput.bug: known problems to resolve
 
 1989-02-27  dickey@software.org
 
