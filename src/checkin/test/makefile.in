@@ -1,4 +1,4 @@
-# $Id: makefile.in,v 11.4 2020/12/08 20:39:43 tom Exp $
+# $Id: makefile.in,v 11.5 2026/12/06 01:14:31 tom Exp $
 # make-file for testing RCS checkin utility
 
 ####### (Environment) ##########################################################
@@ -57,5 +57,5 @@ ALL	=
 all:		$(SOURCES) $(ALL)
 clean:				; -$(RM) -r $(CLEAN) junk
 distclean:	clean		; -$(RM) $(ALL)
-lint.out:
+lint:
 check:		$(SOURCES) $(ALL) ; $(RUN_TESTS)

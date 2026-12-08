@@ -132,9 +132,8 @@
 #include	<signal.h>
 #include	<time.h>
 #include	<errno.h>
-extern char *mktemp(char *);
 
-MODULE_ID("$Id: checkin.c,v 11.36 2025/01/07 00:54:05 tom Exp $")
+MODULE_ID("$Id: checkin.c,v 11.37 2026/12/03 01:00:17 tom Exp $")
 
 /* local declarations: */
 #define	CI_TOOL		"ci"

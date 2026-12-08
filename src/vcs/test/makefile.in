@@ -1,4 +1,4 @@
-# $Id: makefile.in,v 11.4 2020/12/07 21:22:09 tom Exp $
+# $Id: makefile.in,v 11.5 2026/12/06 01:14:31 tom Exp $
 # make-file for testing RCS permission utility
 
 ####### (Environment) ##########################################################
@@ -30,5 +30,5 @@ SOURCES	= $(SCRIPTS) $(REF_FILES)
 all:		$(SOURCES)
 clean:				; -$(RM) -r $(CLEAN) foo* FOO
 distclean::	clean
-lint.out:
+lint:
 check:		$(SOURCES)	; $(RUN_TESTS)

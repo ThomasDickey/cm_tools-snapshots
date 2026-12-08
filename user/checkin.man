@@ -1,5 +1,5 @@
-.\" $Id: checkin.man,v 11.9 2025/09/28 23:02:39 tom Exp $
-.TH CHECKIN 1 2025-09-28 "" "User commands"
+.\" $Id: checkin.man,v 11.10 2026/12/02 23:55:34 tom Exp $
+.TH CHECKIN 1 2026-12-02 "" "User commands"
 .ie n .ds CW R
 .el   \{
 .ie \n(.g .ds CW CR
@@ -192,6 +192,9 @@ suffixes.
 (The suffix is delimited with the first "." in the
 leaf-name).
 .RE
+.TP
+.B RCS_DEBUG
+set this variable (e.g., to 1 or 2) to activate debugging-traces in the tool.
 .TP
 .B RCS_DIR
 if defined, specifies the directory in which \fIrcs\fR archive files are found.

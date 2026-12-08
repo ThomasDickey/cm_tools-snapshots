@@ -1,14 +1,14 @@
 Summary: CM Tools for RCS
 %define AppProgram cm_tools
 %define AppVersion 12.x
-%define AppRelease 20261128
-# $Id: cm_tools-12.0.spec,v 1.29 2026/11/28 17:12:47 tom Exp $
+%define AppRelease 20261207
+# $Id: cm_tools-12.0.spec,v 1.31 2026/12/08 01:11:18 tom Exp $
 Name: %{AppProgram}
 Version: %{AppVersion}
 Release: %{AppRelease}
-License: MIT-X11
+License: X11 License Distribution Modification Variant
 Group: Development/Tools
-URL: https://invisible-island.net/ded
+URL: https://invisible-island.net/ded/%{AppProgram}.html
 Source0: https://invisible-island.net/archives/ded/%{AppProgram}-%{AppRelease}.tgz
 BuildRequires: td_lib <= %{AppRelease}
 Vendor: Thomas Dickey <dickey@invisible-island.net>
@@ -72,8 +72,8 @@ make install DESTDIR=$RPM_BUILD_ROOT
 %changelog
 # each patch should add its ChangeLog entries here
 
-* Sat Nov 28 2026 Thomas E. Dickey
-- testing cm_tools 12.0-20261128
+* Mon Dec 07 2026 Thomas E. Dickey
+- testing cm_tools 12.0-20261207
 
 * Sun Jan 22 2023 Thomas Dickey
 - build against td_lib package rather than side-by-side configuration

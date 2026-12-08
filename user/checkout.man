@@ -1,5 +1,5 @@
-.\" $Id: checkout.man,v 11.9 2025/09/28 23:02:39 tom Exp $
-.TH CHECKOUT 1 2025-09-28 "" "User commands"
+.\" $Id: checkout.man,v 11.10 2026/12/02 23:55:13 tom Exp $
+.TH CHECKOUT 1 2026-12-02 "" "User commands"
 .ie n .ds CW R
 .el   \{
 .ie \n(.g .ds CW CR
@@ -97,6 +97,9 @@ via an \fIexeclp\fR call (so that \fBco\fR must be in your
 path), and performs pre- and postprocessing of the archive and working
 file to determine the delta-date to use for the extracted file.
 Environment variables used by checkout include:
+.TP
+.B RCS_DEBUG
+set this variable (e.g., to 1 or 2) to activate debugging-traces in the tool.
 .TP
 \fBRCS_DIR\fR
 if defined, specifies the directory in which \fIrcs

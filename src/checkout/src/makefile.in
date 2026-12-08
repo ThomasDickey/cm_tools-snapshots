@@ -1,4 +1,4 @@
-# $Id: makefile.in,v 11.7 2020/12/08 20:39:43 tom Exp $
+# $Id: makefile.in,v 11.8 2026/12/06 01:14:31 tom Exp $
 # Make-file for RCS checkout utilities
 
 ####### (Environment) ##########################################################
@@ -42,4 +42,4 @@ $(THIS).o \
 rcsget.o:	$(RCSDEFS_H)
 
 ####### (Development) ##########################################################
-lint.out:	$(CSRC)		; $(DATE); $(LINT_EACH)
+lint:		$(CSRC)		; $(LINT_EACH)

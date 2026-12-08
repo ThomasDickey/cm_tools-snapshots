@@ -1,4 +1,4 @@
-# $Id: makefile.in,v 11.5 2010/07/05 17:08:41 tom Exp $
+# $Id: makefile.in,v 11.6 2026/12/06 01:11:05 tom Exp $
 # Top-level make-file for CM_TOOLS
 
 THIS	= cm_tools
@@ -26,7 +26,7 @@ uninstall::
 all::
 	cd src &&	$(MAKE) $(MAKE_OPTS) install
 
-lint.out::
+lint::
 	cd src &&	$(MAKE) $(MAKE_OPTS) $@
 
 clean\

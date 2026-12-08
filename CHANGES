@@ -1,3 +1,48 @@
+2026-12-07  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* package/cm_tools-12.0.spec: use SPDX name for license
+
+	* package/cm_tools-12.0.spec, package/debian/changelog: bump
+
+	* src/checkin/src/rcsput.c: remove obsolete declaration
+
+	* package/debian/copyright: fix typo
+
+2026-12-05  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* src/baseline/src/makefile.in, src/checkup/src/makefile.in,
+	  src/copy/src/makefile.in, src/link2rcs/src/makefile.in,
+	  src/permit/src/makefile.in, src/checkin/makefile.in,
+	  src/checkin/src/makefile.in, src/checkin/test/makefile.in,
+	  src/checkout/makefile.in, src/checkout/src/makefile.in,
+	  src/checkout/test/makefile.in, src/vcs/makefile.in,
+	  src/vcs/src/makefile.in, src/vcs/test/makefile.in,
+	  src/link2rcs/makefile.in, src/link2rcs/test/makefile.in,
+	  src/makefile.in, src/permit/makefile.in, src/permit/test/makefile.in,
+	  src/copy/makefile.in, src/copy/test/makefile.in,
+	  src/baseline/test/makefile.in, src/baseline/makefile.in,
+	  src/baseline/Makefile, makefile.in, src/checkup/makefile.in,
+	  src/checkup/test/makefile.in:
+	rename target "lint.out" to "lint", and use $(LINT_EACH) consistently
+
+2026-12-04  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* aclocal.m4: add --enable-local-tdlib option
+
+2026-12-02  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* src/checkin/src/checkin.c: trim a never-used prototype for mktemp()
+
+	* user/checkin.man, user/checkout.man: document RCS_DEBUG
+
+	* package/debian/copyright, aclocal.m4, COPYING: license
+
+2026-12-01  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* configure: regen
+
+	* configure.in: autoupdate
+
 2026-11-28  Thomas E. Dickey  <dickey@invisible-island.net>
 
 	* aclocal.m4: resync with my-autoconf

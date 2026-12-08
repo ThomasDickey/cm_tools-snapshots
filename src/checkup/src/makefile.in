@@ -1,4 +1,4 @@
-# $Id: makefile.in,v 11.7 2020/12/08 20:39:43 tom Exp $
+# $Id: makefile.in,v 11.8 2026/12/06 01:15:26 tom Exp $
 # MAKE-file for RCS/SCCS tree display
 
 ####### (Environment) ##########################################################
@@ -39,4 +39,4 @@ $B/$(THIS):	$(THIS).o $(LIB_DEPS)	; $(LINK) -o $@ $(THIS).o $(LIB_ARGS)
 $(THIS).o:	$(RCSDEFS_H) $(SCCSDEFS_H) $(TD_INC)/cmv_defs.h
 
 ####### (Development) ##########################################################
-lint.out:	$(CSRC)		; $(DATE); tdlint $(LINTOPTS) $? >>$@
+lint:		$(CSRC)		; $(LINT_EACH)

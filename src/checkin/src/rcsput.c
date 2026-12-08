@@ -45,9 +45,8 @@
 #include	<rcsdefs.h>
 #include	<sccsdefs.h>
 #include	<dyn_str.h>
-extern char *tmpnam(char *);
 
-MODULE_ID("$Id: rcsput.c,v 11.14 2025/01/07 00:49:12 tom Exp $")
+MODULE_ID("$Id: rcsput.c,v 11.15 2026/12/07 09:03:40 tom Exp $")
 
 #define	VERBOSE		if (!quiet) PRINTF
 

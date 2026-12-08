@@ -1,4 +1,4 @@
-# $Id: makefile.in,v 11.6 2020/12/07 21:32:00 tom Exp $
+# $Id: makefile.in,v 11.7 2026/12/06 01:14:31 tom Exp $
 # Top-level makefile for RCS admin utility
 
 THIS	= vcs
@@ -25,7 +25,7 @@ all\
 clean\
 distclean\
 check\
-lint.out::
+lint::
 	cd src &&	$(MAKE) $(MAKE_OPTS) $@
 	cd test &&	$(MAKE) $(MAKE_OPTS) $@
 

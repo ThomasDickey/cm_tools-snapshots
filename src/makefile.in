@@ -1,4 +1,4 @@
-# $Id: makefile.in,v 11.3 2010/07/05 17:13:00 tom Exp $
+# $Id: makefile.in,v 11.4 2026/12/06 01:12:54 tom Exp $
 # Top-level makefile for CM_TOOLS src-directory
 
 
@@ -11,7 +11,7 @@
 all\
 clean\
 distclean\
-lint.out\
+lint\
 check\
 install\
 uninstall::

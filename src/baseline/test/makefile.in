@@ -1,4 +1,4 @@
-# $Id: makefile.in,v 11.4 2020/12/08 20:46:11 tom Exp $
+# $Id: makefile.in,v 11.5 2026/12/06 01:11:47 tom Exp $
 # make-file for testing RCS skeleton tree utility
 
 ####### (Environment) ##########################################################
@@ -27,7 +27,7 @@ ALL	= run_tool
 all:		$(SOURCES) $(ALL)
 clean:				; -$(RM) $(CLEAN)
 distclean:	clean		; -$(RM) $(ALL)
-lint.out:
+lint:
 check:		$(SOURCES) $(ALL) ; $(RUN_TESTS)
 
 ####### (Details of Productions) ###############################################

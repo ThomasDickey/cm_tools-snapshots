@@ -1,4 +1,4 @@
-# $Id: Makefile,v 11.4 1994/11/08 23:46:51 tom Exp $
+# $Id: Makefile,v 11.5 2026/12/06 01:11:24 tom Exp $
 # Top-level makefile for RCS baseline utility
 
 ####### (Development) ##########################################################
@@ -26,7 +26,7 @@ clobber\
 destroy\
 sources\
 run_test\
-lint.out::	$(MFILES)
+lint::		$(MFILES)
 	cd src;		$(MAKE) $@
 	cd test;	$(MAKE) $@
 
